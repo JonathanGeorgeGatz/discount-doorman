@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Discount Doorman — free tool · Build It With AI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2440'/%3E%3Ccircle cx='9' cy='8' r='2.6' fill='%23c8a24a'/%3E%3Ccircle cx='23' cy='8' r='2.6' fill='%23c8a24a'/%3E%3Crect x='7.8' y='9' width='2.4' height='15' rx='1.2' fill='%23c8a24a'/%3E%3Crect x='21.8' y='9' width='2.4' height='15' rx='1.2' fill='%23c8a24a'/%3E%3Cpath d='M9 11 C 13 17, 19 17, 23 11' stroke='%23a92f6a' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- share preview (og.png) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Build It With AI">
+<meta property="og:title" content="The Discount Doorman — every discount has to be on the list">
+<meta property="og:description" content="Free offline tool: audit your register's discounts and comps against your own discount policy — retired promo codes still ringing, codes on no list, manager comps nobody signed, and caps quietly ignored.">
+<meta property="og:url" content="https://jonathangeorgegatz.github.io/discount-doorman/">
+<meta property="og:image" content="https://jonathangeorgegatz.github.io/discount-doorman/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Discount Doorman — free small-business tool from Build It With AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Discount Doorman — every discount has to be on the list">
+<meta name="twitter:description" content="Free offline tool: audit your register's discounts and comps against your own discount policy — retired promo codes still ringing, codes on no list, manager comps nobody signed, and caps quietly ignored.">
+<meta name="twitter:image" content="https://jonathangeorgegatz.github.io/discount-doorman/og.png">
+<style>
+:root{
+  --bg:#f3eee3; --surface:#fbf8f0; --ink:#1d2435; --mute:#5c617a; --line:#ddd5c2;
+  --navy:#1b2440; --navy-ink:#f0ead9; --brand:#a92f6a; --brass:#8a6c31; --bad:#ad2d35;
+  --serif:Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --f:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --m:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#12141d; --surface:#1a1d2b; --ink:#eae6d8; --mute:#a7a8b8; --line:#2e3245;
+  --navy:#151a2e; --navy-ink:#e8e2cf; --brand:#d0528f; --brass:#c8a24a; --bad:#e06b67;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f)}
+.strip{display:flex;align-items:center;gap:6px;padding:10px 18px;font-size:14px;font-weight:600;color:var(--navy-ink);background:var(--navy);text-decoration:none;border-bottom:3px double var(--brass)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.hero{background:var(--navy);color:var(--navy-ink);padding:46px 0 42px;border-bottom:3px double var(--brass)}
+.eyebrow{font:700 12px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+h1{font:700 clamp(32px,6vw,52px)/1.05 var(--serif);margin:12px 0 14px;letter-spacing:-.01em}
+.hero p{font-size:18px;max-width:58ch;margin:0;opacity:.92}
+.rope{display:block;width:100%;max-width:520px;height:46px;margin:22px 0 0}
+.cta{display:inline-block;background:var(--brand);color:#fff;font:700 17px var(--f);padding:14px 26px;border-radius:10px;text-decoration:none;margin-top:26px}
+.cta:hover{filter:brightness(1.08)}
+section{padding:34px 0 8px}
+h2{font:700 24px var(--serif);margin:0 0 10px}
+ul.what{padding-left:20px;margin:0 0 10px}
+ul.what li{margin:7px 0}
+.cards{display:grid;gap:12px;grid-template-columns:1fr;margin:18px 0 30px}
+@media(min-width:680px){.cards{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);display:block}
+.card b{font-family:var(--serif);font-size:17px}
+.card span{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.card:hover{border-color:var(--brand)}
+code{font:13px var(--m);background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+footer{color:var(--mute);font-size:13.5px;padding:26px 0 50px}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<a class="strip" href="https://jonathangeorgegatz.github.io/tools/">← All free tools</a>
+<div class="hero"><div class="wrap">
+  <div class="eyebrow">Build It With AI · Episode 52 · free tool</div>
+  <h1>The Discount Doorman</h1>
+  <p>Your register remembers every dollar it rang off. What you actually <i>authorized</i> lives nowhere — until you type it into one small file. This page works that file like a doorman works a guest list: every discount, comp and promo code gets checked at the door.</p>
+  <svg class="rope" viewBox="0 0 520 46" preserveAspectRatio="none" aria-hidden="true"><rect x="20" y="2" width="7" height="42" rx="3.5" fill="#c8a24a"/><circle cx="23.5" cy="4" r="5" fill="#c8a24a"/><rect x="493" y="2" width="7" height="42" rx="3.5" fill="#c8a24a"/><circle cx="496.5" cy="4" r="5" fill="#c8a24a"/><path d="M24 10 C 160 44, 360 44, 496 10" stroke="#a92f6a" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+  <br><a class="cta" href="tool.html">Open the tool — try the sample restaurant</a>
+</div></div>
+<main class="wrap">
+  <section>
+    <h2>What it catches</h2>
+    <ul class="what">
+      <li><b>Retired codes still ringing</b> — the soft-opening promo that ended in March and kept buying rounds all fall.</li>
+      <li><b>Codes on no list</b> — a “FRIENDS” button your policy never heard of.</li>
+      <li><b>Discounts with no reason at all</b>, and promos rung before their start date.</li>
+      <li><b>Manager-only comps nobody signed</b>, and caps quietly exceeded (the excess, never the whole discount).</li>
+      <li><b>Heavy hands</b> — servers whose discount rate towers over the shop median. Evidence, never a verdict.</li>
+    </ul>
+    <p>It refuses rows it can't read (named by line), holds duplicates where you can see them, audits itself on every run — and if the file fails those checks it withholds everything under <code>DO NOT TRUST THIS AUDIT</code> rather than guessing.</p>
+  </section>
+  <section>
+    <h2>In the box</h2>
+    <div class="cards">
+      <a class="card" href="tool.html"><b>tool.html</b><span>The Discount Doorman itself. Runs offline — nothing is uploaded, ever.</span></a>
+      <a class="card" href="PROMPTS.txt"><b>PROMPTS.txt</b><span>The three exact prompts from the episode, untouched.</span></a>
+      <a class="card" href="v1.html"><b>The first build (wrong on purpose)</b><span>The cheerful accountant — runnable, every lie annotated.</span></a>
+      <a class="card" href="v2.html"><b>The rebuild (wrong the other way)</b><span>The crime scene — runnable, every invention annotated.</span></a>
+      <a class="card" href="SPEC.md"><b>SPEC.md</b><span>The written contract the final page implements.</span></a>
+      <a class="card" href="checker.py"><b>checker.py</b><span>An independent Python implementation of the same contract.</span></a>
+      <a class="card" href="sample/"><b>sample/</b><span>Branchwater Kitchen &amp; Bar — fictional data, every fault planted, wrecked copy included.</span></a>
+      <a class="card" href="discount-doorman-kit.zip"><b>discount-doorman-kit.zip</b><span>Everything above in one download.</span></a>
+    </div>
+  </section>
+  <footer>Made on the <a href="https://www.youtube.com/@jonathangatz">Build It With AI</a> channel. Fictional sample data (@example.com). The tool reads your files and changes nothing. Not legal or accounting advice.</footer>
+</main>
+</body>
+</html>

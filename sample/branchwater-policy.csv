@@ -1,0 +1,14 @@
+Code,Name,Kind,Max,Starts,Ends,Approver
+HAPPY,Happy hour,percent,20,2025-03-01,,any
+EMP,Employee meal,percent,50,2025-03-01,,any
+BDAY,Birthday dessert,amount,12.00,2025-03-01,,any
+MIL,Military and veterans,percent,10,2025-03-01,,any
+LOYAL10,Loyalty card reward,amount,10.00,2025-06-15,,any
+WINE-WED,Wine Wednesday,percent,30,2025-10-01,,any
+COMP-MGR,Manager comp,amount,75.00,2025-03-01,,manager
+STAFF-FAM,Staff family visit,percent,25,2025-03-01,,manager
+SOFT20,Soft opening 20,percent,20,2026-01-15,2026-03-31,any
+SUMMER15,Summer patio 15,percent,15,2026-06-01,2026-09-07,any
+NUTCRACKER,Nutcracker prix fixe,percent,15,2026-12-01,2026-12-31,any
+happy ,Happy hour v2 draft,percent,25,2026-02-01,,any
+GLITCH,Register test button,amount,0,2026-01-01,,any

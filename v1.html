@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>v1 — the cheerful accountant (wrong on purpose) · The Discount Doorman</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:760px;margin:30px auto;padding:0 16px;background:#fafafa;color:#222}
+h1{font-size:22px} .warn{background:#fff3cd;border:1px solid #e0c972;border-radius:8px;padding:10px 14px;margin:14px 0}
+pre{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px;overflow-x:auto;font-size:13px}
+button{font:600 15px system-ui;padding:9px 16px;border-radius:8px;border:1px solid #bbb;background:#fff;cursor:pointer}
+a{color:#1b2440}
+</style>
+</head>
+<body>
+<p><a href="index.html">← The Discount Doorman</a></p>
+<h1>The first build — kept runnable, wrong on purpose</h1>
+<div class="warn">This is the page the FIRST prompt produced: the cheerful accountant. Its mistakes are
+annotated in <code>v1_engine.js</code>. It double-counts duplicated rows, lumps mixed-case and unknown
+codes into a silent “Other” bucket, never opens the Starts / Ends / Approver columns — so the retired
+promo is invisible — and signs off on the percentage even after its own math has spotted the outlier.</div>
+<button id="run">Run it on the sample (embedded)</button>
+<pre id="out">—</pre>
+<script src="v1_engine.js"></script>
+<script>
+document.getElementById("run").onclick = async function(){
+  const pol = await (await fetch("sample/branchwater-policy.csv")).text().catch(()=>null);
+  const chk = await (await fetch("sample/branchwater-checks.csv")).text().catch(()=>null);
+  if(!pol||!chk){ document.getElementById("out").textContent="Open this page over http(s) or from the repo so sample/ is reachable."; return; }
+  const r = window.ENGINE_V1.audit(pol, chk);
+  document.getElementById("out").textContent =
+    "rows counted: " + r.rows + "   (the export holds duplicated rows - it counts them twice)\n" +
+    "gross sales:  $" + r.totalSales.toFixed(2) + "\n" +
+    "discounts:    $" + r.totalDisc.toFixed(2) + "  (" + r.pct.toFixed(2) + "% of sales)\n\n" +
+    "top codes:\n" + r.topCodes.map(c => "  " + c[0].padEnd(10) + " $" + c[1].toFixed(2)).join("\n") +
+    "\n  (that 'Other' bucket is every mixed-case, unknown and blank code - it never asks)\n\n" +
+    "servers above mean + 2 sd: " + (r.outliers.join(", ") || "none") + "\n\n" +
+    "VERDICT: " + r.verdict;
+};
+</script>
+</body>
+</html>

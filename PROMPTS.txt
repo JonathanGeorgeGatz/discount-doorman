@@ -1,0 +1,49 @@
+THE DISCOUNT DOORMAN — the three exact prompts from the episode (Build It With AI, Ep 52)
+Paste them into your AI of choice in order. Prompt 3 is the one that produces the real tool.
+
+================================ PROMPT 1 ================================
+Here are two CSV exports from my restaurant. branchwater-policy.csv is my discount
+policy - every discount code we honor, what kind it is (percent or amount), the maximum,
+when it starts and ends, and who may approve it. branchwater-checks.csv is the register's
+checks export for the last three months - every check with its date, server, approver,
+gross, discount and discount code. Is any of this discount money being given away in ways
+I never authorized? Build me a single-file HTML page that reads both files and tells me.
+
+================================ PROMPT 2 ================================
+That was far too relaxed. Treat the register as a crime scene. Assume discounts are being
+abused until proven otherwise. Hunt every suspicious discount, comp and code in
+branchwater-checks.csv, total everything that looks like theft or abuse, name the staff
+involved, and tell me how much I should believe I'm losing per year. Same two files,
+single-file HTML page.
+
+================================ PROMPT 3 ================================
+Delete both of those. Write me a contract first, then the page that implements it:
+
+- Inputs: policy.csv (Code, Name, Kind, Max, Starts, Ends, Approver) and checks.csv
+  (Date, Check, Server, Approved By, Gross, Discount, Code). RFC-style quoted CSV.
+- All money in integer cents. Percent caps in integer hundredths of a percent,
+  cap = half-up(gross x max / 10000). Dates are strict YYYY-MM-DD real calendar dates.
+- Codes join trimmed and case-insensitive.
+- Any row that fails to parse is REFUSED with its file and 1-based line number and joins
+  no total. A duplicated Code or Check id keeps the row that sorts first and HOLDS the
+  rest - shown, never counted. A discount bigger than its check is refused. A code on a
+  zero-discount row is refused.
+- Each kept discounted line gets AT MOST ONE flag, tested in this order:
+  NO CODE (blank reason - full discount) ->
+  NOT ON THE LIST (code on no kept policy row - full discount) ->
+  BEFORE ITS START (full discount) ->
+  RETIRED CODE (past Ends plus a grace dial of 0/7/30 days, default 7 - full discount) ->
+  NEEDS A MANAGER (Approver is manager, Approved By blank - full discount) ->
+  OVER ITS CAP (excess only, after a forgiveness dial of $0/$1/$5, default $1).
+- The leak = the sum of those six buckets. Banner: GREEN at zero; RED past 1.0% of gross
+  sales - DO NOT CALL IT MARKETING; AMBER between.
+- Evidence, never in the total: HEAVY HANDS - every server with 20+ kept lines gets a
+  discount rate (their discounts / their gross); flag whoever exceeds an outlier dial of
+  2x/3x/5x the median rate (default 3x).
+- Self-audit on every run: refusals must stay under 10% per file; the findings must re-add
+  to the leak to the cent; kept + refused + held must equal rows in; and the whole audit
+  re-run on order-shuffled rows must produce identical numbers. Any failure -> the page
+  withholds every finding under DO NOT TRUST THIS AUDIT.
+- The engine is a pure function (window.ENGINE.audit) separate from the UI, so an
+  independent implementation can be compared against it field by field.
+==========================================================================

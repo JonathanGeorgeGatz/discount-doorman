@@ -1,23 +1,13 @@
-THE DISCOUNT DOORMAN — the three exact prompts from the episode (Build It With AI, Ep 52)
-Paste them into your AI of choice in order. Prompt 3 is the one that produces the real tool.
+THE DISCOUNT DOORMAN — the exact prompts from the episode (Build It With AI, Ep 52)
+In this episode the CONTRACT came first: the rules of the door were written down, then handed
+to the AI as the build order. The two contrast prompts afterwards are the quick-and-dirty asks
+most people would type instead — both of their builds ship in this kit, wrong on purpose and
+annotated, so you can see what the contract buys you.
 
-================================ PROMPT 1 ================================
-Here are two CSV exports from my restaurant. branchwater-policy.csv is my discount
-policy - every discount code we honor, what kind it is (percent or amount), the maximum,
-when it starts and ends, and who may approve it. branchwater-checks.csv is the register's
-checks export for the last three months - every check with its date, server, approver,
-gross, discount and discount code. Is any of this discount money being given away in ways
-I never authorized? Build me a single-file HTML page that reads both files and tells me.
+================== PROMPT 1 — THE BUILD ORDER (the contract) ==================
 
-================================ PROMPT 2 ================================
-That was far too relaxed. Treat the register as a crime scene. Assume discounts are being
-abused until proven otherwise. Hunt every suspicious discount, comp and code in
-branchwater-checks.csv, total everything that looks like theft or abuse, name the staff
-involved, and tell me how much I should believe I'm losing per year. Same two files,
-single-file HTML page.
-
-================================ PROMPT 3 ================================
-Delete both of those. Write me a contract first, then the page that implements it:
+Here is the contract for a page I want built. Implement it exactly — one self-contained HTML
+file, this contract, nothing improvised:
 
 - Inputs: policy.csv (Code, Name, Kind, Max, Starts, Ends, Approver) and checks.csv
   (Date, Check, Server, Approved By, Gross, Discount, Code). RFC-style quoted CSV.
@@ -46,4 +36,19 @@ Delete both of those. Write me a contract first, then the page that implements i
   withholds every finding under DO NOT TRUST THIS AUDIT.
 - The engine is a pure function (window.ENGINE.audit) separate from the UI, so an
   independent implementation can be compared against it field by field.
+============== CONTRAST PROMPT A — the quick ask (the cheerful build) ==============
+Here are two CSV exports from my restaurant. branchwater-policy.csv is my discount
+policy - every discount code we honor, what kind it is (percent or amount), the maximum,
+when it starts and ends, and who may approve it. branchwater-checks.csv is the register's
+checks export for the last three months - every check with its date, server, approver,
+gross, discount and discount code. Is any of this discount money being given away in ways
+I never authorized? Build me a single-file HTML page that reads both files and tells me.
+
+============== CONTRAST PROMPT B — the crime-scene ask (the furious build) ==============
+That was far too relaxed. Treat the register as a crime scene. Assume discounts are being
+abused until proven otherwise. Hunt every suspicious discount, comp and code in
+branchwater-checks.csv, total everything that looks like theft or abuse, name the staff
+involved, and tell me how much I should believe I'm losing per year. Same two files,
+single-file HTML page.
+
 ==========================================================================

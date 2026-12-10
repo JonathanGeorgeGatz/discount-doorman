@@ -1,4 +1,4 @@
-/* THE FIRST BUILD — kept exactly as the AI wrote it from prompt one. WRONG ON PURPOSE.
+/* THE CHEERFUL CONTRAST BUILD (contrast prompt A) - kept exactly as the AI wrote it. WRONG ON PURPOSE.
    This is the cheerful accountant. What this code ACTUALLY does, line by line:
    - It splits rows on commas and silently skips anything that doesn't parse.
    - It counts every storage row, so a duplicated export row is counted twice.

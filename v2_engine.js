@@ -1,5 +1,5 @@
-/* THE RUTHLESS REBUILD — kept exactly as the AI wrote it from prompt two. WRONG THE
-   OTHER WAY, on purpose. What this code ACTUALLY does:
+/* THE CRIME-SCENE CONTRAST BUILD (contrast prompt B) - kept exactly as the AI wrote it.
+   WRONG THE OTHER WAY, on purpose. What this code ACTUALLY does:
    - It calls the ENTIRE discount column "leakage" - every birthday dessert included.
    - It matches codes case-sensitively, calls every miss a "FRAUDULENT CODE".
    - It brands every discount of 30% or more "sweethearting" and every comp "theft",
